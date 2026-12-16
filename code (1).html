@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Onboarding &amp; Profile Editor — ApplyFlow</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2563EB',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1D4ED8',
+        'primary-container': '#EFF6FF',
+        'on-primary-container': '#1E40AF',
+        'surface': '#FFFFFF',
+        'surface-subtle': '#F8FAFC',
+        'surface-muted': '#F1F5F9',
+        'on-surface': '#0F172A',
+        'on-surface-secondary': '#475569',
+        'on-surface-muted': '#627188',
+        'border': '#E5E7EB',
+        'border-strong': '#CBD5E1',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-base': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar -->
+    <div class="lg:hidden flex items-center justify-between px-gutter-base py-gutter-md border-b border-border bg-surface sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+        </div>
+        <span class="font-headline text-title-lg text-on-surface">ApplyFlow</span>
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Beta</span>
+        </span>
+      </div>
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation" class="inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface-secondary hover:bg-surface-subtle">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Left Sidebar Navigation (Fixed 240px on desktop) -->
+    <aside id="sidebar-nav" class="hidden lg:flex lg:w-[240px] lg:fixed lg:inset-y-0 lg:left-0 min-h-[1024px] flex-col justify-between bg-surface border-r border-border z-40" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+            </div>
+            <span class="font-headline text-title-lg text-on-surface">ApplyFlow</span>
+          </div>
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Beta</span>
+          </span>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../matched-jobs-feed/MatchedJobsFeed.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">work</span>
+            <span>Job Feed</span>
+          </a>
+          <a href="#profile" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span>My Profile &amp; Resume</span>
+          </a>
+          <a href="#tracker" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+            <span>Application Tracker</span>
+          </a>
+          <a href="#extension" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">extension</span>
+            <span>Chrome Extension Setup</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Profile Card at Bottom -->
+      <div class="p-gutter-base border-t border-border">
+        <div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-surface-subtle border border-border">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label text-label-md">
+              YS
+            </div>
+            <div class="min-w-0">
+              <p class="font-title text-title-sm text-on-surface truncate">Yogesh Sharma</p>
+              <p class="font-body text-body-sm text-on-surface-muted truncate">Embedded / Software</p>
+            </div>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Log out" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-secondary hover:text-on-surface hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 lg:pl-[240px] flex flex-col min-w-0">
+
+      <!-- Top Header Bar -->
+      <header class="bg-surface border-b border-border px-gutter-xl py-gutter-lg">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-base">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface">Onboarding &amp; Profile Editor</h1>
+            <p class="font-body text-body-md text-on-surface-secondary">Complete your autofill profile once to apply across LinkedIn, Naukri, Indeed &amp; Unstop.</p>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <a href="../matched-jobs-feed/MatchedJobsFeed.html" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-border hover:bg-surface-subtle font-label text-label-lg transition-colors duration-state-change">
+              Back to Feed
+            </a>
+            <button id="save-profile-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-base py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change shadow-sm">
+              <span data-design-text-token="label-lg">Save Profile</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Multi-Section Form Card -->
+      <main class="flex-1 px-gutter-xl py-gutter-xl bg-surface-subtle">
+        <form id="profile-form" class="max-w-5xl mx-auto flex flex-col gap-gutter-xl">
+
+          <!-- 1. Personal Info -->
+          <section class="bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <header class="border-b border-border pb-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface">Personal Info</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary">Contact details and developer profiles used in portal forms.</p>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-base">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Full Name</span>
+                <input type="text" value="Yogesh Sharma" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Phone Number</span>
+                <input type="tel" value="+91 98765 43210" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Current City</span>
+                <input type="text" value="Pune, Maharashtra" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">LinkedIn URL</span>
+                <input type="url" value="https://linkedin.com/in/yogesh-sharma-dev" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <div class="md:col-span-2">
+                <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">GitHub URL</span>
+                  <input type="url" value="https://github.com/yogesh-embedded" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Resume PDF Drag-and-Drop Upload Box -->
+          <section class="bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <header class="border-b border-border pb-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface">Resume Upload</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary">Parsed automatically by ApplyFlow AI for role matching and form autofill.</p>
+            </header>
+
+            <div class="border-2 border-dashed border-border-strong rounded-md bg-surface-subtle p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm">
+              <div class="w-11 h-11 rounded-full bg-primary-container text-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">upload_file</span>
+              </div>
+              <p class="font-title text-title-sm text-on-surface">Drag and drop your Resume PDF here, or <span class="text-primary underline cursor-pointer">browse files</span></p>
+              <p class="font-body text-body-sm text-on-surface-muted">PDF only, up to 5 MB</p>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-md px-gutter-base py-gutter-sm rounded bg-surface-subtle border border-border">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-[20px] text-primary shrink-0" aria-hidden="true">description</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-sm text-on-surface truncate">Yogesh_Resume_2026.pdf</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">412 KB · Parsed &amp; Ready</p>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-muted font-label text-label-md transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">autorenew</span>
+                Replace
+              </button>
+            </div>
+          </section>
+
+          <!-- 3. Academic Details -->
+          <section class="bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <header class="border-b border-border pb-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface">Academic Details</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary">Used for campus and early-career applications on Unstop, Naukri, and LinkedIn.</p>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-base">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Degree</span>
+                <input type="text" value="B.Tech / B.E." class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Branch</span>
+                <input type="text" value="Electronics &amp; Communication" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">CGPA</span>
+                <input type="text" value="8.64" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Graduation Year</span>
+                <input type="text" value="2025" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+            </div>
+          </section>
+
+          <!-- 4. Job Preferences -->
+          <section class="bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <header class="border-b border-border pb-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface">Job Preferences</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary">Controls which roles appear in your Matched Jobs Feed.</p>
+            </header>
+
+            <div class="flex flex-col gap-gutter-base">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Target Roles</span>
+                <div class="flex flex-wrap items-center gap-gutter-sm p-gutter-sm rounded border border-border bg-surface-subtle">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+                    Embedded Systems
+                    <span class="material-symbols-outlined text-[14px] cursor-pointer" aria-hidden="true">close</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+                    Firmware Engineer
+                    <span class="material-symbols-outlined text-[14px] cursor-pointer" aria-hidden="true">close</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+                    C++ Developer
+                    <span class="material-symbols-outlined text-[14px] cursor-pointer" aria-hidden="true">close</span>
+                  </span>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">
+                    Software Engineer
+                    <span class="material-symbols-outlined text-[14px] cursor-pointer" aria-hidden="true">close</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-base items-end">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface">Preferred Cities</span>
+                  <input type="text" value="Bengaluru, Pune, Hyderabad, Chennai" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                </label>
+
+                <div class="px-gutter-md py-gutter-sm rounded border border-border bg-surface-subtle">
+                  <div data-component-id="toggle-label" data-component-type="toggle" data-component-variant="with-label" class="flex items-center justify-between gap-gutter-md">
+                    <div>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Willing to Relocate</span>
+                      <span id="form-relocate-label" class="font-body text-body-sm text-on-surface-muted ml-gutter-xs">(Yes)</span>
+                    </div>
+                    <button id="form-relocate-toggle" type="button" role="switch" aria-checked="true" aria-label="Willing to Relocate" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+                      <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface shadow-sm transition-transform duration-state-change"></span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. HR Details -->
+          <section class="bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <header class="border-b border-border pb-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface">HR Details</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary">Compensation and availability fields for automated recruiter screening questions.</p>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-base">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Current CTC</span>
+                <input type="text" value="3.8 LPA" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Expected Salary Min</span>
+                <input type="text" value="4.5 LPA" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Expected Salary Max</span>
+                <input type="text" value="7.0 LPA" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Notice Period / Date of Joining</span>
+                <select class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+                  <option selected>Immediate / 15 Days</option>
+                  <option>30 Days</option>
+                  <option>60 Days</option>
+                  <option>90 Days</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast-banner" hidden class="fixed bottom-5 right-5 z-50 bg-on-surface text-surface px-gutter-base py-gutter-sm rounded shadow-md font-label text-label-md">
+    Profile saved
+  </div>
+
+  <script>
+    (function () {
+      var mobileBtn = document.getElementById('mobile-menu-btn');
+      var sidebar = document.getElementById('sidebar-nav');
+      if (mobileBtn && sidebar) {
+        mobileBtn.addEventListener('click', function () {
+          var isHidden = sidebar.classList.contains('hidden');
+          if (isHidden) {
+            sidebar.classList.remove('hidden');
+            sidebar.classList.add('flex', 'fixed', 'inset-y-0', 'left-0', 'w-[240px]');
+          } else {
+            sidebar.classList.add('hidden');
+            sidebar.classList.remove('flex', 'fixed', 'inset-y-0', 'left-0', 'w-[240px]');
+          }
+        });
+      }
+
+      var saveBtn = document.getElementById('save-profile-btn');
+      var toast = document.getElementById('toast-banner');
+      var timer;
+      if (saveBtn && toast) {
+        saveBtn.addEventListener('click', function () {
+          toast.hidden = false;
+          clearTimeout(timer);
+          timer = setTimeout(function () { toast.hidden = true; }, 2200);
+        });
+      }
+
+      var toggle = document.getElementById('form-relocate-toggle');
+      var label = document.getElementById('form-relocate-label');
+      if (toggle) {
+        toggle.addEventListener('click', function () {
+          var next = toggle.getAttribute('aria-checked') !== 'true';
+          toggle.setAttribute('aria-checked', String(next));
+          var thumb = toggle.querySelector('span');
+          if (next) {
+            toggle.classList.remove('bg-border-strong');
+            toggle.classList.add('bg-primary');
+            if (thumb) { thumb.classList.add('translate-x-5'); thumb.classList.remove('translate-x-0'); }
+          } else {
+            toggle.classList.remove('bg-primary');
+            toggle.classList.add('bg-border-strong');
+            if (thumb) { thumb.classList.remove('translate-x-5'); thumb.classList.add('translate-x-0'); }
+          }
+          if (label) label.textContent = next ? '(Yes)' : '(No)';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
