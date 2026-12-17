@@ -1,5 +1,5 @@
 import { requireUser, fail } from "./shell.js";
-import { saveProfile, uploadResume, resumeUrl, watchProfile } from "./data.js";
+import { saveProfile, saveResume, watchProfile } from "./data.js";
 import { $, el, icon, toast, setSwitch, isOn } from "./util.js";
 
 const TEXT = ["fullName", "phone", "city", "linkedinUrl", "githubUrl", "degree", "branch", "cgpa",
@@ -29,17 +29,15 @@ function addRole() {
   input.value = "";
 }
 
-function drawResume(resume) {
-  $("#resume-row").hidden = !resume;
-  if (!resume) return;
-  $("#resume-name").textContent = resume.fileName;
-  $("#resume-meta").textContent = `${Math.ceil(resume.size / 1024)} KB · Uploaded`;
-  $("#resume-view").onclick = () => resumeUrl(resume.path).then((u) => window.open(u, "_blank", "noopener")).catch(fail);
+function drawResume(p) {
+  $("#resume-row").hidden = !p.resumeFileName;
+  $("#resume-name").textContent = p.resumeFileName ?? "";
+  $("#resume-meta").textContent = `${p.resumeSizeLabel ?? ""} · Text saved`;
 }
 
 requireUser((user) => {
   watchProfile(user.uid, (p) => {
-    drawResume(p.resume);
+    drawResume(p);
     if (dirty) return; // never overwrite edits in progress
     for (const key of TEXT) form.elements[key].value = p[key] ?? "";
     form.elements.preferredLocations.value = (p.preferredLocations ?? []).join(", ");
@@ -70,11 +68,9 @@ requireUser((user) => {
   const fileInput = $("#resume-file");
   const upload = async (file) => {
     if (!file) return;
-    toast("Uploading resume…");
-    try {
-      const { textFound } = await uploadResume(user, file);
-      toast(textFound ? "Resume uploaded" : "Uploaded, but no text could be read from this PDF.");
-    } catch (err) { fail(err); }
+    toast("Reading resume…");
+    try { await saveResume(user, file); toast("Resume text saved"); }
+    catch (err) { fail(err); }
     fileInput.value = "";
   };
   fileInput.addEventListener("change", () => upload(fileInput.files[0]));

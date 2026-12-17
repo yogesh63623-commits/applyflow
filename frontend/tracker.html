@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Application Tracker — ApplyFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config" src="js/tailwind-config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased invisible">
+<div class="min-h-screen flex flex-col lg:flex-row bg-surface">
+<!-- Mobile Top Bar -->
+<div class="lg:hidden flex items-center justify-between px-gutter-base py-gutter-md border-b border-border bg-surface sticky top-0 z-30">
+<div class="flex items-center gap-gutter-sm">
+<div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<span class="font-headline text-title-lg text-on-surface">ApplyFlow</span>
+<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+<span class="font-label text-label-md">Beta</span>
+</span>
+</div>
+<button aria-label="Toggle navigation" class="inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface-secondary hover:bg-surface-subtle" id="mobile-menu-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+</div>
+<!-- Left Sidebar Navigation (Fixed 240px on desktop) -->
+<aside class="hidden lg:flex lg:w-[240px] lg:fixed lg:inset-y-0 lg:left-0 min-h-screen flex-col justify-between bg-surface border-r border-border z-40" id="sidebar-nav">
+<div class="p-gutter-lg flex flex-col gap-gutter-xl">
+<!-- Brand Logo -->
+<div class="flex items-center justify-between gap-gutter-sm">
+<div class="flex items-center gap-gutter-sm">
+<div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<span class="font-headline text-title-lg text-on-surface">ApplyFlow</span>
+</div>
+<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container" role="status">
+<span class="font-label text-label-md">Beta</span>
+</span>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="jobs.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">work</span>
+<span>Job Feed</span>
+</a>
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="profile.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">person</span>
+<span>My Profile &amp; Resume</span>
+</a>
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change" href="tracker.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>Application Tracker</span>
+</a>
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="extension.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">extension</span>
+<span>Chrome Extension Setup</span>
+</a>
+</nav>
+</div>
+<!-- User Profile Card at Bottom -->
+<div class="p-gutter-base border-t border-border">
+<div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-surface-subtle border border-border">
+<div class="flex items-center gap-gutter-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label text-label-md" id="user-initials"></div>
+<div class="min-w-0">
+<p class="font-title text-title-sm text-on-surface truncate" id="user-name"></p>
+<p class="font-body text-body-sm text-on-surface-muted truncate" id="user-role"></p>
+</div>
+</div>
+<button aria-label="Log out" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-secondary hover:text-on-surface hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change shrink-0" id="logout-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 lg:pl-[240px] flex flex-col min-w-0">
+<!-- Top Header Bar -->
+<header class="bg-surface border-b border-border px-gutter-xl py-gutter-lg">
+<div class="max-w-7xl mx-auto flex flex-col gap-gutter-base">
+<div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-gutter-base">
+<div>
+<h1 class="font-headline text-headline-lg text-on-surface">Application Tracker</h1>
+<p class="font-body text-body-md text-on-surface-secondary">Track every auto-filled and submitted application across portals</p>
+</div>
+<div class="flex flex-wrap items-center gap-gutter-md">
+<!-- Search Bar -->
+<div class="relative flex items-center min-w-[220px] flex-1 sm:flex-initial">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none">search</span>
+<input aria-label="Search company or role" class="w-full rounded border border-border bg-surface pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change" id="tracker-search" placeholder="Search company or role..." type="search"/>
+</div>
+<!-- Portal Filter Dropdown -->
+<select aria-label="Filter by job portal" class="rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change" id="portal-filter">
+<option value="all">All Portals</option>
+<option value="LinkedIn">LinkedIn</option>
+<option value="Naukri">Naukri</option>
+<option value="Indeed">Indeed</option>
+<option value="Unstop">Unstop</option>
+</select>
+<!-- View Toggle Buttons -->
+<div aria-label="View mode" class="inline-flex items-center rounded border border-border bg-surface-subtle p-gutter-xs gap-gutter-xs" role="group">
+<button aria-pressed="true" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-surface text-on-surface shadow-sm font-label text-label-md transition-colors duration-state-change" id="view-kanban-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">view_kanban</span>
+<span>Kanban Board</span>
+</button>
+<button aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-on-surface-secondary hover:text-on-surface font-label text-label-md transition-colors duration-state-change" id="view-table-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">table_rows</span>
+<span>Table View</span>
+</button>
+</div>
+<!-- Primary CTA Button -->
+<button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-base py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change shadow-sm shrink-0" id="log-manual-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">add</span>
+<span class="font-label text-label-lg">Log Manual Application</span>
+</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 px-gutter-xl py-gutter-xl bg-surface">
+<div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+<!-- Summary Pipeline Strip (4 compact metric cards) -->
+<section aria-label="Pipeline summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-base items-stretch">
+<article class="h-full bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between">
+<header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+<h2 class="font-label text-label-md text-on-surface-secondary">Saved / Queued</h2>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">bookmark</span>
+</header>
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" data-kpi="saved">0</p>
+</article>
+<article class="h-full bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between">
+<header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+<h2 class="font-label text-label-md text-on-surface-secondary">Applied</h2>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">send</span>
+</header>
+<div class="flex items-baseline justify-between gap-gutter-sm">
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" data-kpi="applied">0</p>
+<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums" id="kpi-week">+4 this week</span>
+</div>
+</article>
+<article class="h-full bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between">
+<header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+<h2 class="font-label text-label-md text-on-surface-secondary">Interview / Assessment</h2>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">event_available</span>
+</header>
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" data-kpi="interview">0</p>
+</article>
+<article class="h-full bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between">
+<header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+<h2 class="font-label text-label-md text-on-surface-secondary">Offers / Closed</h2>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">emoji_events</span>
+</header>
+<p class="font-headline text-title-lg text-on-surface tabular-nums" data-kpi="closed">0</p>
+</article>
+</section>
+<!-- 4-Column Kanban Board -->
+<section aria-label="Application pipeline kanban board" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter-base items-start" id="kanban-board">
+<!-- Column 1: Saved / Ready to Apply -->
+<div class="bg-surface-subtle border border-border rounded-md p-gutter-md flex flex-col gap-gutter-md">
+<header class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+<h2 class="font-title text-title-sm text-on-surface">Saved / Ready to Apply</h2>
+<span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-surface border border-border font-label text-label-md text-on-surface-secondary tabular-nums" data-count="saved">0</span>
+</header>
+<div class="flex flex-col gap-gutter-md" data-column="saved"></div>
+</div>
+<!-- Column 2: Applied -->
+<div class="bg-surface-subtle border border-border rounded-md p-gutter-md flex flex-col gap-gutter-md">
+<header class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+<h2 class="font-title text-title-sm text-on-surface">Applied</h2>
+<span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-surface border border-border font-label text-label-md text-on-surface-secondary tabular-nums" data-count="applied">0</span>
+</header>
+<div class="flex flex-col gap-gutter-md" data-column="applied"></div>
+</div>
+<!-- Column 3: Assessment / Interview -->
+<div class="bg-surface-subtle border border-border rounded-md p-gutter-md flex flex-col gap-gutter-md">
+<header class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+<h2 class="font-title text-title-sm text-on-surface">Assessment / Interview</h2>
+<span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-surface border border-border font-label text-label-md text-on-surface-secondary tabular-nums" data-count="interview">0</span>
+</header>
+<div class="flex flex-col gap-gutter-md" data-column="interview"></div>
+</div>
+<!-- Column 4: Offer / Closed -->
+<div class="bg-surface-subtle border border-border rounded-md p-gutter-md flex flex-col gap-gutter-md">
+<header class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+<h2 class="font-title text-title-sm text-on-surface">Offer / Closed</h2>
+<span class="inline-flex items-center justify-center px-gutter-sm py-gutter-xs rounded-full bg-surface border border-border font-label text-label-md text-on-surface-secondary tabular-nums" data-count="closed">0</span>
+</header>
+<div class="flex flex-col gap-gutter-md" data-column="closed"></div>
+</div>
+</section>
+<!-- Table View (hidden by default, toggled by header View Toggle) -->
+<section aria-label="Applications table view" class="bg-surface border border-border rounded-md overflow-x-auto shadow-sm" hidden="" id="table-view">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border bg-surface-subtle">
+<th class="px-gutter-base py-gutter-md font-label text-label-md text-on-surface-secondary">Role &amp; Company</th>
+<th class="px-gutter-base py-gutter-md font-label text-label-md text-on-surface-secondary">Portal</th>
+<th class="px-gutter-base py-gutter-md font-label text-label-md text-on-surface-secondary">Match</th>
+<th class="px-gutter-base py-gutter-md font-label text-label-md text-on-surface-secondary">Stage</th>
+<th class="px-gutter-base py-gutter-md font-label text-label-md text-on-surface-secondary">Timeline</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border font-body text-body-sm" id="table-body"></tbody>
+</table>
+</section>
+</div>
+</main>
+</div>
+</div>
+<!-- Toast Feedback -->
+<div class="fixed bottom-5 right-5 z-50 bg-on-surface text-surface px-gutter-base py-gutter-sm rounded shadow-md font-label text-label-md" hidden="" id="toast-banner" role="status"></div>
+
+<dialog class="rounded-md border border-border p-gutter-xl w-[min(420px,92vw)]" id="log-dialog">
+<form class="flex flex-col gap-gutter-md" id="log-form"><h2 class="font-headline text-headline-md">Log an application</h2>
+<label>Role<input class="w-full rounded border border-border" maxlength="200" name="role" required=""/></label><label>Company<input class="w-full rounded border border-border" maxlength="200" name="company" required=""/></label>
+<label>Portal<select class="w-full rounded border border-border" name="portal"><option>LinkedIn</option><option>Naukri</option><option>Indeed</option><option>Unstop</option><option>Other</option></select></label>
+<label>Stage<select class="w-full rounded border border-border" name="stage"><option value="applied">Applied</option><option value="saved">Saved / Ready to Apply</option><option value="interview">Assessment / Interview</option><option value="closed">Offer / Closed</option></select></label>
+<label>Job link (optional)<input class="w-full rounded border border-border" maxlength="2000" name="url" type="url"/></label>
+<div class="flex justify-end gap-gutter-sm"><button class="px-gutter-base py-gutter-sm rounded border border-border" id="log-cancel" type="button">Cancel</button><button class="px-gutter-base py-gutter-sm rounded bg-primary text-on-primary" type="submit">Save</button></div></form></dialog><script src="js/tracker.js" type="module"></script></body></html>

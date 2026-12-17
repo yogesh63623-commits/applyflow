@@ -2,7 +2,7 @@ import { requireUser, fail } from "./shell.js";
 import { watchApplications, addApplication, moveApplication, removeApplication } from "./data.js";
 import { $, $$, el, icon, safeUrl, shortDate, toDate } from "./util.js";
 
-export const STAGES = { saved: "Saved / Ready to Apply", applied: "Applied", interview: "Assessment / Interview", closed: "Offer / Closed" };
+const STAGES = { saved: "Saved / Ready to Apply", applied: "Applied", interview: "Assessment / Interview", closed: "Offer / Closed" };
 let apps = [];
 let user;
 

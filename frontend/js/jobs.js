@@ -1,8 +1,8 @@
 import { requireUser, fail } from "./shell.js";
-import { saveProfile, uploadResume, watchProfile, watchApplications, fetchMatchedJobs, trackJob } from "./data.js";
+import { saveProfile, saveResume, watchProfile, watchApplications, fetchMatchedJobs, trackJob } from "./data.js";
 import { $, el, icon, toast, setSwitch, isOn, safeUrl, toDate } from "./util.js";
 
-const COMPLETENESS = ["fullName", "phone", "city", "linkedinUrl", "githubUrl", "resume", "degree", "branch",
+const COMPLETENESS = ["fullName", "phone", "city", "linkedinUrl", "githubUrl", "resumeText", "degree", "branch",
   "cgpa", "graduationYear", "targetRoles", "preferredLocations", "currentCtc", "expectedSalaryMin", "noticePeriod"];
 const chip = "inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-muted text-on-surface-secondary border border-border font-label text-label-md";
 let jobs = [];
@@ -62,7 +62,7 @@ requireUser(async (u) => {
   watchProfile(user.uid, (p) => {
     const filled = COMPLETENESS.filter((k) => (Array.isArray(p[k]) ? p[k].length : p[k])).length;
     $("#kpi-profile").textContent = `${Math.round((filled / COMPLETENESS.length) * 100)}%`;
-    $("#vault-resume").textContent = p.resume?.fileName ?? "No resume yet";
+    $("#vault-resume").textContent = p.resumeFileName ?? "No resume yet";
     if (document.activeElement !== salary)
       salary.value = [p.expectedSalaryMin, p.expectedSalaryMax].filter(Boolean).join(" - ");
     notice.value = p.noticePeriod ?? "";
@@ -92,8 +92,8 @@ requireUser(async (u) => {
   $("#vault-replace").addEventListener("click", () => file.click());
   file.addEventListener("change", async () => {
     if (!file.files[0]) return;
-    toast("Uploading resume…");
-    try { await uploadResume(user, file.files[0]); toast("Resume uploaded"); } catch (err) { fail(err); }
+    toast("Reading resume…");
+    try { await saveResume(user, file.files[0]); toast("Resume text saved"); } catch (err) { fail(err); }
     file.value = "";
   });
 

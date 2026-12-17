@@ -2,19 +2,19 @@ import {
   doc, collection, runTransaction, getDocs, addDoc, setDoc, updateDoc, deleteDoc,
   onSnapshot, query, orderBy, limit, serverTimestamp,
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-import { ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-storage.js";
-import { db, storage } from "./firebase.js";
+import { db } from "./firebase.js";
 
-/** Fields mirrored to syncProfiles/{token}, which the Chrome extension reads. */
+/** Fields mirrored to syncTokens/{token}, which the Chrome extension reads. */
 export const SYNC_FIELDS = [
   "fullName", "email", "phone", "city", "linkedinUrl", "githubUrl",
   "degree", "branch", "cgpa", "graduationYear", "targetRoles", "preferredLocations",
   "willingToRelocate", "currentCtc", "expectedSalaryMin", "expectedSalaryMax",
   "noticePeriod", "earliestJoiningDate", "preferences",
+  "resumeFileName", "resumeSizeLabel", "resumeText",
 ];
 
 const userRef = (uid) => doc(db, "users", uid);
-const syncRef = (token) => doc(db, "syncProfiles", token);
+const syncRef = (token) => doc(db, "syncTokens", token);
 
 export function newSyncToken() {
   const bytes = crypto.getRandomValues(new Uint8Array(32));
@@ -67,22 +67,20 @@ async function extractPdfText(file) {
   return pages.join("\n").slice(0, 100000);
 }
 
-export async function uploadResume(user, file) {
+/** The PDF never leaves the browser: only its name, size and text are saved. */
+export async function saveResume(user, file) {
   if (file.type !== "application/pdf") throw new Error("Please choose a PDF file.");
-  if (file.size >= MAX_RESUME_BYTES) throw new Error("The PDF must be smaller than 5 MB.");
-  const path = `resumes/${user.uid}/resume.pdf`;
-  await uploadBytes(ref(storage, path), file, { contentType: "application/pdf" });
-  let resumeText = "";
-  try { resumeText = await extractPdfText(file); }
-  catch (err) { console.warn("Could not extract resume text", err); }
+  if (file.size > MAX_RESUME_BYTES) throw new Error("The PDF must be 5 MB or smaller.");
+  let resumeText;
+  try { resumeText = (await extractPdfText(file)).trim(); }
+  catch (err) { console.error(err); throw new Error("Could not read this PDF. Is it password protected or damaged?"); }
+  if (!resumeText) throw new Error("No text found. Upload a text PDF, not a scanned image.");
   await saveProfile(user, {
-    resume: { fileName: file.name, size: file.size, path, uploadedAt: new Date().toISOString() },
+    resumeFileName: file.name,
+    resumeSizeLabel: `${Math.ceil(file.size / 1024)} KB`,
     resumeText,
   });
-  return { textFound: resumeText.trim().length > 0 };
 }
-
-export const resumeUrl = (path) => getDownloadURL(ref(storage, path));
 
 // ---- Applications ----
 const appsRef = (uid) => collection(db, "users", uid, "applications");

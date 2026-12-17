@@ -1,0 +1,15 @@
+# ApplyFlow
+
+Runs on the free Firebase Spark plan (no Storage, no card).
+
+## Setup
+1. Create a Firebase project. Add a Web app and paste its config into `frontend/js/firebase-config.js`.
+2. Authentication > Sign-in method: enable Google and Email/Password.
+3. Create a Firestore database.
+4. `npm i -g firebase-tools && firebase login`
+5. `firebase deploy --project YOUR_PROJECT_ID`
+
+## Status
+- `frontend/`: built, not yet tested against a real project.
+- `extension/`: next.
+- `aggregator/`: later. `python-jobspy` with `linkedin`, `indeed`, `naukri` only (no Unstop).
