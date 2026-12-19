@@ -5,6 +5,23 @@ service cloud.firestore {
     function tokenPath(token) { return /databases/$(database)/documents/syncTokens/$(token); }
     function validToken(token) { return token is string && token.matches('af_[a-f0-9]{64}'); }
 
+    // The Chrome extension is not signed in. It proves ownership by sending the
+    // owner's sync token inside the document, and the token must belong to uid.
+    function fromExtension(uid) {
+      return validToken(request.resource.data.syncToken)
+        && get(tokenPath(request.resource.data.syncToken)).data.ownerUid == uid;
+    }
+    function validExtensionApp() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['jobId', 'role', 'company', 'portal', 'url', 'stage', 'source', 'syncToken', 'createdAt', 'updatedAt', 'appliedAt'])
+        && d.stage in ['saved', 'applied']
+        && d.role is string && d.role.size() <= 300
+        && d.company is string && d.company.size() <= 300
+        && d.portal in ['LinkedIn', 'Naukri', 'Indeed', 'Unstop', 'Other']
+        && d.url is string && d.url.size() <= 1500 && d.url.matches('https?://.*')
+        && d.createdAt is timestamp && d.updatedAt is timestamp;
+    }
+
     match /users/{uid} {
       allow read: if isOwner(uid);
       allow create: if isOwner(uid) && validToken(request.resource.data.syncToken);
@@ -14,7 +31,16 @@ service cloud.firestore {
             || !existsAfter(tokenPath(resource.data.syncToken)));
       allow delete: if isOwner(uid) && !existsAfter(tokenPath(resource.data.syncToken));
 
-      match /applications/{id} { allow read, write: if isOwner(uid); }
+      match /applications/{id} {
+        allow read, write: if isOwner(uid);
+        allow create: if fromExtension(uid) && validExtensionApp();
+        // From the extension, an existing application may only change stage.
+        allow update: if fromExtension(uid)
+          && request.resource.data.stage in ['saved', 'applied']
+          && request.resource.data.updatedAt is timestamp
+          && request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['stage', 'updatedAt', 'appliedAt', 'syncToken']);
+      }
       // Match scores are written by the aggregator (Admin SDK skips these rules).
       match /matches/{jobId} { allow read: if isOwner(uid); }
     }
