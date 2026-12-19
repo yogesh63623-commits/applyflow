@@ -2,7 +2,10 @@ import { requireUser, fail } from "./shell.js";
 import { saveProfile, watchProfile } from "./data.js";
 import { $, $$, toast, setSwitch, isOn } from "./util.js";
 
+const ZIP = "applyflow-extension.zip";
 requireUser((user) => {
+  for (const id of ["#header-download-btn", "#step-download-btn"])
+    $(id).addEventListener("click", () => { location.href = ZIP; toast("Downloading the extension. Unzip it, then load the folder in chrome://extensions."); });
   const input = $("#api-key-input");
   let preferences = {};
   watchProfile(user.uid, (p) => {
