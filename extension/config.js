@@ -1,2 +1,2 @@
 // Same projectId as frontend/js/firebase-config.js
-const PROJECT_ID = "YOUR_PROJECT_ID";
+const PROJECT_ID = "oura-8f9ab";
