@@ -11,5 +11,5 @@ Runs on the free Firebase Spark plan (no Storage, no card).
 
 ## Status
 - `frontend/`: built, not yet tested against a real project.
-- `extension/`: popup and profile sync done; autofill next. Set `extension/config.js`, then load the folder at chrome://extensions (Developer mode > Load unpacked).
-- `aggregator/`: later. `python-jobspy` with `linkedin`, `indeed`, `naukri` only (no Unstop).
+- `extension/`: done (popup, profile sync, autofill on LinkedIn, Naukri, Indeed, Unstop; never clicks Submit). Not tested on the live sites. Set `extension/config.js`, then load the folder at chrome://extensions (Developer mode > Load unpacked).
+- `aggregator/`: written, not run. See `aggregator/README.md`. `python-jobspy` with `linkedin`, `indeed`, `naukri` only (no Unstop).

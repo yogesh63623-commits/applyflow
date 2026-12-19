@@ -59,3 +59,22 @@ chrome.storage.local.get(["token", "profile"]).then(({ token, profile }) => {
   show(profile ?? null);
   if (token) sync(token);
 });
+
+$("fill").addEventListener("click", async () => {
+  const { profile } = await chrome.storage.local.get("profile");
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  $("message").style.color = "#475569";
+  $("message").textContent = "Filling...";
+  try {
+    // The form may sit inside an iframe, so ask every frame and add up the results.
+    const frames = await chrome.webNavigation.getAllFrames({ tabId: tab.id });
+    const results = await Promise.all(frames.map((f) =>
+      chrome.tabs.sendMessage(tab.id, { type: "applyflow-fill", profile }, { frameId: f.frameId }).catch(() => null)));
+    const done = [...new Set(results.filter(Boolean).flatMap((r) => r.filled))];
+    $("message").textContent = done.length
+      ? `Filled ${done.length} fields. Please review everything, then submit yourself.`
+      : "No matching fields found. Open the application form first.";
+  } catch {
+    $("message").textContent = "Open a LinkedIn, Naukri, Indeed or Unstop application page first.";
+  }
+});
