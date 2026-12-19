@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Onboarding &amp; Profile Editor — ApplyFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config" src="js/tailwind-config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased invisible">
+<div class="min-h-screen flex flex-col lg:flex-row bg-surface">
+<!-- Mobile Top Bar -->
+<div class="lg:hidden flex items-center justify-between px-gutter-base py-gutter-md border-b border-border bg-surface sticky top-0 z-30">
+<div class="flex items-center gap-gutter-sm">
+<div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<span class="font-headline text-title-lg text-on-surface">ApplyFlow</span>
+<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+<span class="font-label text-label-md">Beta</span>
+</span>
+</div>
+<button aria-label="Toggle navigation" class="inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface-secondary hover:bg-surface-subtle" id="mobile-menu-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+</div>
+<!-- Left Sidebar Navigation (Fixed 240px on desktop) -->
+<aside class="hidden lg:flex lg:w-[240px] lg:fixed lg:inset-y-0 lg:left-0 min-h-screen flex-col justify-between bg-surface border-r border-border z-40" id="sidebar-nav">
+<div class="p-gutter-lg flex flex-col gap-gutter-xl">
+<!-- Brand Logo -->
+<div class="flex items-center justify-between gap-gutter-sm">
+<div class="flex items-center gap-gutter-sm">
+<div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<span class="font-headline text-title-lg text-on-surface">ApplyFlow</span>
+</div>
+<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container" role="status">
+<span class="font-label text-label-md">Beta</span>
+</span>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="jobs.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">work</span>
+<span>Job Feed</span>
+</a>
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change" href="profile.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">person</span>
+<span>My Profile &amp; Resume</span>
+</a>
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="tracker.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>Application Tracker</span>
+</a>
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="extension.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">extension</span>
+<span>Chrome Extension Setup</span>
+</a>
+</nav>
+</div>
+<!-- User Profile Card at Bottom -->
+<div class="p-gutter-base border-t border-border">
+<div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-surface-subtle border border-border">
+<div class="flex items-center gap-gutter-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label text-label-md" id="user-initials"></div>
+<div class="min-w-0">
+<p class="font-title text-title-sm text-on-surface truncate" id="user-name"></p>
+<p class="font-body text-body-sm text-on-surface-muted truncate" id="user-role"></p>
+</div>
+</div>
+<button aria-label="Log out" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-secondary hover:text-on-surface hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change shrink-0" id="logout-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 lg:pl-[240px] flex flex-col min-w-0">
+<!-- Top Header Bar -->
+<header class="bg-surface border-b border-border px-gutter-xl py-gutter-lg">
+<div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-base">
+<div>
+<h1 class="font-headline text-headline-lg text-on-surface">Onboarding &amp; Profile Editor</h1>
+<p class="font-body text-body-md text-on-surface-secondary">Complete your autofill profile once to apply across LinkedIn, Naukri, Indeed &amp; Unstop.</p>
+</div>
+<div class="flex items-center gap-gutter-sm">
+<a class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-surface text-on-surface border border-border hover:bg-surface-subtle font-label text-label-lg transition-colors duration-state-change" href="jobs.html">
+              Back to Feed
+            </a>
+<button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-base py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg transition-colors duration-state-change shadow-sm" id="save-profile-btn" type="button">
+<span>Save Profile</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Multi-Section Form Card -->
+<main class="flex-1 px-gutter-xl py-gutter-xl bg-surface-subtle">
+<form class="max-w-5xl mx-auto flex flex-col gap-gutter-xl" id="profile-form">
+<!-- 1. Personal Info -->
+<section class="bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+<header class="border-b border-border pb-gutter-md">
+<h2 class="font-headline text-headline-md text-on-surface">Personal Info</h2>
+<p class="font-body text-body-sm text-on-surface-secondary">Contact details and developer profiles used in portal forms.</p>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-base">
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Full Name</span>
+<input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="fullName" type="text" value=""/>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Phone Number</span>
+<input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="phone" type="tel" value=""/>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Current City</span>
+<input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="city" type="text" value=""/>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">LinkedIn URL</span>
+<input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="linkedinUrl" type="url" value=""/>
+</label>
+<div class="md:col-span-2">
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">GitHub URL</span>
+<input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="githubUrl" type="url" value=""/>
+</label>
+</div>
+</div>
+</section>
+<!-- 2. Resume PDF Drag-and-Drop Upload Box -->
+<section class="bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+<header class="border-b border-border pb-gutter-md">
+<h2 class="font-headline text-headline-md text-on-surface">Resume Upload</h2>
+<p class="font-body text-body-sm text-on-surface-secondary">Your PDF stays on this device. Only its text is saved, for job matching and autofill.</p>
+</header>
+<div class="border-2 border-dashed border-border-strong rounded-md bg-surface-subtle p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm" id="drop-zone">
+<div class="w-11 h-11 rounded-full bg-primary-container text-primary flex items-center justify-center">
+<span aria-hidden="true" class="material-symbols-outlined text-[24px]">upload_file</span>
+</div>
+<p class="font-title text-title-sm text-on-surface">Drag and drop your Resume PDF here, or <label class="text-primary underline cursor-pointer" for="resume-file">browse files</label></p>
+<p class="font-body text-body-sm text-on-surface-muted">PDF only, up to 5 MB</p>
+<input accept="application/pdf" class="sr-only" id="resume-file" type="file"/></div>
+<div class="flex items-center justify-between gap-gutter-md px-gutter-base py-gutter-sm rounded bg-surface-subtle border border-border" hidden="" id="resume-row">
+<div class="flex items-center gap-gutter-sm min-w-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-primary shrink-0">description</span>
+<div class="min-w-0">
+<p class="font-title text-title-sm text-on-surface truncate" id="resume-name"></p>
+<p class="font-body text-body-sm text-on-surface-muted" id="resume-meta"></p>
+</div>
+</div>
+<button class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-border bg-surface text-on-surface hover:bg-surface-muted font-label text-label-md transition-colors duration-state-change" id="resume-replace" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">autorenew</span>
+                Replace
+              </button>
+</div>
+</section>
+<!-- 3. Academic Details -->
+<section class="bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+<header class="border-b border-border pb-gutter-md">
+<h2 class="font-headline text-headline-md text-on-surface">Academic Details</h2>
+<p class="font-body text-body-sm text-on-surface-secondary">Used for campus and early-career applications on Unstop, Naukri, and LinkedIn.</p>
+</header>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-base">
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Degree</span>
+<input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="degree" type="text" value=""/>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Branch</span>
+<input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="branch" type="text" value=""/>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">CGPA</span>
+<input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="cgpa" type="text" value=""/>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Graduation Year</span>
+<input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="graduationYear" type="text" value=""/>
+</label>
+</div>
+</section>
+<!-- 4. Job Preferences -->
+<section class="bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+<header class="border-b border-border pb-gutter-md">
+<h2 class="font-headline text-headline-md text-on-surface">Job Preferences</h2>
+<p class="font-body text-body-sm text-on-surface-secondary">Controls which roles appear in your Matched Jobs Feed.</p>
+</header>
+<div class="flex flex-col gap-gutter-base">
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Target Roles</span>
+<div class="flex flex-wrap items-center gap-gutter-sm p-gutter-sm rounded border border-border bg-surface-subtle" id="role-chips"></div><input aria-label="Add target role" class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" id="role-input" placeholder="Type a role and press Enter" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-base items-end">
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Preferred Cities</span>
+<input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="preferredLocations" type="text" value=""/>
+</label>
+<div class="px-gutter-md py-gutter-sm rounded border border-border bg-surface-subtle">
+<div class="flex items-center justify-between gap-gutter-md">
+<div>
+<span class="font-label text-label-md text-on-surface">Willing to Relocate</span>
+<span class="font-body text-body-sm text-on-surface-muted ml-gutter-xs" id="form-relocate-label">(Yes)</span>
+</div>
+<button aria-checked="true" aria-label="Willing to Relocate" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" id="form-relocate-toggle" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface shadow-sm transition-transform duration-state-change"></span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. HR Details -->
+<section class="bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+<header class="border-b border-border pb-gutter-md">
+<h2 class="font-headline text-headline-md text-on-surface">HR Details</h2>
+<p class="font-body text-body-sm text-on-surface-secondary">Compensation and availability fields for automated recruiter screening questions.</p>
+</header>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-base">
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Current CTC</span>
+<input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="currentCtc" type="text" value=""/>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Expected Salary Min</span>
+<input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="expectedSalaryMin" type="text" value=""/>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Expected Salary Max</span>
+<input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="expectedSalaryMax" type="text" value=""/>
+</label>
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Notice Period</span>
+<select class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="noticePeriod"><option value="">Select</option><option>Immediate / 15 Days</option><option>30 Days</option><option>60 Days</option><option>90 Days</option></select>
+</label><label class="flex flex-col gap-gutter-xs"><span class="font-label text-label-md text-on-surface">Earliest Joining Date</span><input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" name="earliestJoiningDate" type="date"/></label>
+</div>
+</section>
+</form>
+</main>
+</div>
+</div>
+<!-- Toast Feedback -->
+<div class="fixed bottom-5 right-5 z-50 bg-on-surface text-surface px-gutter-base py-gutter-sm rounded shadow-md font-label text-label-md" hidden="" id="toast-banner" role="status"></div>
+
+<script src="js/profile.js" type="module"></script></body></html>

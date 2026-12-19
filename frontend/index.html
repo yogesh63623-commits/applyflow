@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sign in — ApplyFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config" src="js/tailwind-config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased"><main class="min-h-screen flex items-center justify-center bg-surface-subtle p-gutter-base">
+<section class="w-full max-w-sm bg-surface border border-border rounded-md p-gutter-xl shadow-sm flex flex-col gap-gutter-base">
+<div><h1 class="font-headline text-headline-lg">ApplyFlow</h1><p class="text-on-surface-secondary">Sign in to your job application vault.</p></div>
+<button class="rounded border border-border py-gutter-sm font-label text-label-lg hover:bg-surface-subtle" id="google-btn" type="button">Continue with Google</button>
+<form class="flex flex-col gap-gutter-md" id="auth-form">
+<label class="font-label text-label-md">Email<input autocomplete="email" class="w-full rounded border border-border px-gutter-md py-gutter-sm" name="email" required="" type="email"/></label>
+<label class="font-label text-label-md">Password<input autocomplete="current-password" class="w-full rounded border border-border px-gutter-md py-gutter-sm" minlength="6" name="password" required="" type="password"/></label>
+<button class="rounded bg-primary text-on-primary py-gutter-sm font-label text-label-lg" id="submit-btn" type="submit">Sign in</button></form>
+<p class="text-body-sm text-error empty:hidden" id="auth-message" role="alert"></p>
+<div class="flex justify-between text-body-sm"><button class="text-primary" id="mode-btn" type="button">Create a new account</button><button class="text-on-surface-muted" id="reset-btn" type="button">Forgot password?</button></div>
+</section></main><script src="js/login.js" type="module"></script></body></html>

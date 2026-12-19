@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ApplyFlow</title>
+<style>
+  body { width: 300px; margin: 0; padding: 16px; font: 14px system-ui, sans-serif; color: #0f172a; }
+  h1 { font-size: 18px; margin: 0 0 12px; }
+  input, button { box-sizing: border-box; width: 100%; padding: 8px; margin-top: 8px; border-radius: 8px; border: 1px solid #cbd5e1; font: inherit; }
+  button { cursor: pointer; background: #fff; }
+  button.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+  button:disabled { opacity: .5; cursor: default; }
+  #message { color: #dc2626; }
+  small { color: #627188; }
+</style>
+<h1>ApplyFlow</h1>
+<form id="connect" hidden>
+  <label for="token">Sync token</label>
+  <input id="token" type="password" autocomplete="off" placeholder="af_..." required>
+  <button class="primary">Connect</button>
+  <small>Copy it from Chrome Extension Setup on your dashboard.</small>
+</form>
+<section id="profile" hidden>
+  <strong id="name"></strong>
+  <div id="email"></div>
+  <small id="details"></small>
+  <button id="fill" class="primary">Auto-Fill Current Page</button>
+  <button id="refresh">Refresh profile</button>
+  <button id="disconnect">Disconnect</button>
+</section>
+<p id="message" role="alert"></p>
+<script src="config.js"></script>
+<script src="popup.js"></script>

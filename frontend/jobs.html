@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Matched Jobs Feed — ApplyFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config" src="js/tailwind-config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased invisible">
+<div class="min-h-screen flex flex-col lg:flex-row bg-surface">
+<!-- Mobile Top Bar -->
+<div class="lg:hidden flex items-center justify-between px-gutter-base py-gutter-md border-b border-border bg-surface sticky top-0 z-30">
+<div class="flex items-center gap-gutter-sm">
+<div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<span class="font-headline text-title-lg text-on-surface">ApplyFlow</span>
+<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+<span class="font-label text-label-md">Beta</span>
+</span>
+</div>
+<button aria-label="Toggle navigation" class="inline-flex items-center justify-center w-9 h-9 rounded border border-border text-on-surface-secondary hover:bg-surface-subtle" id="mobile-menu-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+</div>
+<!-- Left Sidebar Navigation (Fixed 240px on desktop) -->
+<aside class="hidden lg:flex lg:w-[240px] lg:fixed lg:inset-y-0 lg:left-0 min-h-screen flex-col justify-between bg-surface border-r border-border z-40" id="sidebar-nav">
+<div class="p-gutter-lg flex flex-col gap-gutter-xl">
+<!-- Brand Logo -->
+<div class="flex items-center justify-between gap-gutter-sm">
+<div class="flex items-center gap-gutter-sm">
+<div class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">bolt</span>
+</div>
+<span class="font-headline text-title-lg text-on-surface">ApplyFlow</span>
+</div>
+<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container" role="status">
+<span class="font-label text-label-md">Beta</span>
+</span>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change" href="jobs.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">work</span>
+<span>Job Feed</span>
+</a>
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="profile.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">person</span>
+<span>My Profile &amp; Resume</span>
+</a>
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="tracker.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>Application Tracker</span>
+</a>
+<a class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-on-surface-secondary hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="extension.html">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">extension</span>
+<span>Chrome Extension Setup</span>
+</a>
+</nav>
+</div>
+<!-- User Profile Card at Bottom -->
+<div class="p-gutter-base border-t border-border">
+<div class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-surface-subtle border border-border">
+<div class="flex items-center gap-gutter-sm min-w-0">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label text-label-md" id="user-initials"></div>
+<div class="min-w-0">
+<p class="font-title text-title-sm text-on-surface truncate" id="user-name"></p>
+<p class="font-body text-body-sm text-on-surface-muted truncate" id="user-role"></p>
+</div>
+</div>
+<button aria-label="Log out" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-secondary hover:text-on-surface hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change shrink-0" id="logout-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Workspace -->
+<div class="flex-1 lg:pl-[240px] flex flex-col min-w-0">
+<!-- Top Header Bar -->
+<header class="bg-surface border-b border-border px-gutter-xl py-gutter-lg">
+<div class="max-w-7xl mx-auto flex flex-col xl:flex-row xl:items-center xl:justify-between gap-gutter-base">
+<div>
+<h1 class="font-headline text-headline-lg text-on-surface">Matched Jobs Feed</h1>
+<p class="font-body text-body-md text-on-surface-secondary">Aggregated from LinkedIn, Naukri, Indeed &amp; Unstop</p>
+</div>
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md">
+<!-- Search Bar -->
+<div class="relative flex items-center min-w-[260px]">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 pointer-events-none">search</span>
+<input aria-label="Search roles, companies, or skills" class="w-full rounded border border-border bg-surface pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change" id="job-search" placeholder="Search roles, companies, or skills..." type="search"/>
+</div>
+<!-- Portal Filter Dropdown -->
+<select aria-label="Filter by job portal" class="rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change" id="portal-filter">
+<option value="all">All Portals</option>
+<option value="LinkedIn">LinkedIn</option>
+<option value="Naukri">Naukri</option>
+<option value="Indeed">Indeed</option>
+<option value="Unstop">Unstop</option>
+</select>
+<!-- Primary CTA Button -->
+<button class="inline-flex items-center justify-center gap-gutter-sm px-gutter-base py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change shadow-sm shrink-0" id="sync-jobs-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">refresh</span>
+<span class="font-label text-label-lg">Refresh Jobs</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 px-gutter-xl py-gutter-xl bg-surface">
+<div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+<!-- Top Row: 4 Compact KPI Metric Cards -->
+<section aria-label="Application metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-base items-stretch">
+<article class="h-full bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between">
+<header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+<h2 class="font-label text-label-md text-on-surface-secondary">New Jobs Today</h2>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">bolt</span>
+</header>
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" id="kpi-new">–</p>
+</article>
+<article class="h-full bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between">
+<header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+<h2 class="font-label text-label-md text-on-surface-secondary">Saved to Apply</h2>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">auto_awesome</span>
+</header>
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" id="kpi-saved">–</p>
+</article>
+<article class="h-full bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between">
+<header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+<h2 class="font-label text-label-md text-on-surface-secondary">Applied This Week</h2>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">send</span>
+</header>
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" id="kpi-applied">–</p>
+</article>
+<article class="h-full bg-surface border border-border rounded-md p-gutter-lg shadow-sm flex flex-col justify-between">
+<header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+<h2 class="font-label text-label-md text-on-surface-secondary">Profile Completeness</h2>
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">verified_user</span>
+</header>
+<div class="flex items-baseline justify-between gap-gutter-sm">
+<p class="font-headline text-headline-lg text-on-surface tabular-nums" id="kpi-profile">–</p>
+<a class="font-label text-label-md text-primary hover:underline" href="profile.html">Edit profile</a>
+</div>
+</article>
+</section>
+<!-- 2-Column Responsive Grid (70% / 30%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+<!-- Left/Center Column (70% -> 8/12 cols): Job Match Cards List -->
+<section aria-label="Matched job listings" class="lg:col-span-8 flex flex-col gap-gutter-base">
+<div class="flex items-center justify-between">
+<h2 class="font-headline text-title-lg text-on-surface">Job Matches</h2>
+<span class="font-body text-body-sm text-on-surface-muted tabular-nums" id="match-count"></span>
+</div>
+<div class="flex flex-col gap-gutter-base" id="jobs-list"></div>
+</section>
+<!-- Right Column (30% -> 4/12 cols): Quick Profile & Preferences Drawer/Card -->
+<aside aria-label="Quick profile and autofill vault" class="lg:col-span-4 flex flex-col gap-gutter-base">
+<div class="bg-surface-subtle border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+<div class="flex items-center justify-between gap-gutter-sm border-b border-border pb-gutter-md">
+<div>
+<h2 class="font-headline text-title-md text-on-surface">Autofill Vault</h2>
+<p class="font-body text-body-sm text-on-surface-secondary">Verify defaults before applying</p>
+</div>
+<a class="font-label text-label-md text-primary hover:underline" href="profile.html">Full Editor</a>
+</div>
+<!-- Uploaded Resume Pill -->
+<div class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Uploaded Resume</span>
+<div class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface border border-border">
+<div class="flex items-center gap-gutter-sm min-w-0">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary shrink-0">description</span>
+<span class="font-body text-body-sm text-on-surface truncate" id="vault-resume"></span>
+</div>
+<button aria-label="Replace resume" class="inline-flex items-center justify-center w-7 h-7 rounded text-on-surface-secondary hover:text-on-surface hover:bg-surface-muted transition-colors duration-state-change shrink-0" id="vault-replace" title="Replace resume" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">autorenew</span>
+</button><input accept="application/pdf" hidden="" id="vault-file" type="file"/>
+</div>
+</div>
+<!-- Expected Salary Range Input -->
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Expected Salary Range (LPA)</span>
+<input class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change tabular-nums" id="vault-salary" placeholder="e.g. 4.5 LPA - 7 LPA" type="text" value=""/>
+</label>
+<!-- Willing to Relocate Toggle -->
+<div class="flex items-center justify-between gap-gutter-md py-gutter-xs">
+<div class="flex flex-col">
+<span class="font-label text-label-md text-on-surface">Willing to Relocate</span>
+<span class="font-body text-body-sm text-on-surface-muted" id="relocate-status-text">Yes</span>
+</div>
+<button aria-checked="true" aria-label="Willing to Relocate" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-state-change focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" id="relocate-toggle" role="switch" type="button">
+<span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface shadow-sm transition-transform duration-state-change"></span>
+</button>
+</div>
+<!-- Earliest Joining Date Selector -->
+<label class="flex flex-col gap-gutter-xs">
+<span class="font-label text-label-md text-on-surface">Earliest Joining Date</span>
+<select class="w-full rounded border border-border bg-surface px-gutter-md py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change" id="vault-notice"><option value="">Select</option><option>Immediate / 15 Days</option><option>30 Days</option><option>60 Days</option><option>90 Days</option></select>
+</label>
+<!-- Connect Chrome Extension Status Card -->
+<div class="bg-surface border border-border rounded-md p-gutter-base flex flex-col gap-gutter-sm">
+<div class="flex items-center justify-between gap-gutter-sm">
+<div class="flex items-center gap-gutter-sm">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary">extension</span>
+<span class="font-title text-title-sm text-on-surface">Connect Chrome Extension</span>
+</div>
+<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">
+<span aria-hidden="true" class="inline-block w-2 h-2 rounded-full bg-success"></span>Phase 2</span>
+</div>
+<p class="font-body text-body-sm text-on-surface-secondary">Your private sync token. The browser extension arrives in Phase 2.</p>
+<div class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-surface-subtle border border-border">
+<code class="font-mono text-mono-sm text-on-surface truncate" id="api-key-value"></code>
+<button aria-label="Copy sync token" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-primary hover:bg-primary-container font-label text-label-md transition-colors duration-state-change shrink-0" id="copy-api-key-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[15px]">content_copy</span>
+<span id="copy-label">Copy</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- Toast Feedback -->
+<div class="fixed bottom-5 right-5 z-50 bg-on-surface text-surface px-gutter-base py-gutter-sm rounded shadow-md font-label text-label-md" hidden="" id="toast-banner" role="status"></div>
+
+<script src="js/jobs.js" type="module"></script></body></html>

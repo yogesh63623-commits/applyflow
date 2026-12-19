@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) { return request.auth != null && request.auth.uid == uid; }
+    function tokenPath(token) { return /databases/$(database)/documents/syncTokens/$(token); }
+    function validToken(token) { return token is string && token.matches('af_[a-f0-9]{64}'); }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+      allow create: if isOwner(uid) && validToken(request.resource.data.syncToken);
+      // Rotating the token must delete the old one in the same transaction.
+      allow update: if isOwner(uid) && validToken(request.resource.data.syncToken)
+        && (request.resource.data.syncToken == resource.data.syncToken
+            || !existsAfter(tokenPath(resource.data.syncToken)));
+      allow delete: if isOwner(uid) && !existsAfter(tokenPath(resource.data.syncToken));
+
+      match /applications/{id} { allow read, write: if isOwner(uid); }
+      // Match scores are written by the aggregator (Admin SDK skips these rules).
+      match /matches/{jobId} { allow read: if isOwner(uid); }
+    }
+
+    // Read by the Chrome extension without a login: knowing the random token is
+    // the permission. Listing is denied, so tokens cannot be discovered.
+    match /syncTokens/{token} {
+      allow get: if true;
+      allow create, update: if request.auth != null
+        && validToken(token)
+        && request.resource.data.ownerUid == request.auth.uid
+        && (resource == null || resource.data.ownerUid == request.auth.uid)
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.syncToken == token;
+      allow delete: if request.auth != null && resource.data.ownerUid == request.auth.uid;
+    }
+
+    match /jobs/{jobId} { allow read: if request.auth != null; }
+  }
+}
